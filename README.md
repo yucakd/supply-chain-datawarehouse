@@ -1,58 +1,95 @@
-
 # Supply Chain Data Warehouse
 
-End-to-end SQL Server data warehouse built with the Bronze, Silver, and Gold architecture for the DataCo SMART Supply Chain dataset: data ingestion, cleansing, dimensional modeling, and quality checks.
+An end-to-end Supply Chain Data Warehouse built with SQL Server using the Medallion Architecture (Bronze → Silver → Gold).
 
-The project follows the medallion architecture and focuses on supply chain operations, sales performance, profitability, customer behavior, and shipping efficiency.
+The project transforms raw supply chain data into a structured dimensional model, enabling business intelligence, operational analysis, and Power BI reporting.
+
+---
+
+## Project Overview
+
+This project uses the DataCo Smart Supply Chain dataset to build a scalable data warehouse.
+
+The main objectives are:
+
+- Raw data ingestion
+- Data cleaning and standardization
+- Data transformation
+- Dimensional modeling
+- Star schema implementation
+- Data quality validation
+- Business intelligence readiness
 
 ---
 
 ## Architecture
 
-| Layer | Object Type | Load | What Happens |
-|---|---|---|---|
-| Bronze | Tables | Full load | Raw CSV data loaded without transformations |
-| Silver | Tables | Full load | Data cleansing, standardization, data type conversion and renaming |
-| Gold | Views | No load | Dimensional modeling and star schema for analytics |
+The data warehouse follows the Medallion Architecture, consisting of three layers.
+
+| Layer | Object Type | Purpose |
+|-------|-------------|---------|
+| Bronze | Tables | Raw data ingestion |
+| Silver | Tables | Data cleaning and transformation |
+| Gold | Views | Dimensional modeling and reporting |
+
+### Bronze Layer
+
+- Raw CSV data ingestion using `BULK INSERT`
+- Initial table creation
+- Full data loading
+- Preservation of original source data
+
+### Silver Layer
+
+- Data cleaning
+- Data type conversion
+- Data standardization
+- Column renaming
+- Handling missing values
+- Data quality validation
+
+### Gold Layer
+
+- Fact and dimension views
+- Star schema implementation
+- Business-friendly column naming
+- Analytical data preparation
+- Power BI integration
 
 ---
 
-## The Source Data
+## Source Dataset
 
-The DataCo SMART Supply Chain dataset contains supply chain transactions, including customer information, product details, sales, profits, shipping methods, and delivery performance.
+**Dataset:** DataCo Smart Supply Chain for Big Data Analysis
 
-| Dataset | Description |
-|---|---|
-| `DataCoSupplyChainDataset.csv` | Supply chain transactions and operational data |
+The dataset contains supply chain transactions, customer information, product details, order information, shipping methods, and delivery performance.
 
-- **Source:** [Mendeley Data](https://doi.org/10.17632/8gx2fvg2k6.5)
-- **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+### Business Areas
+
+- Sales and profitability
+- Customer behavior
+- Product performance
+- Order management
+- Shipping performance
+- Delivery delays
+- Geographic distribution
 
 ---
 
 ## Data Model (Gold Layer)
 
-### Dimensions
+The Gold layer is designed using a star schema to support efficient analytical queries and business intelligence reporting.
 
-| View | Grain | Description |
-|---|---|---|
-| `dim_customer` | One row per customer | Customer details, segment and location |
-| `dim_product` | One row per product | Product name, price and category |
-| `dim_category` | One row per category | Product category information |
-| `dim_department` | One row per department | Department information |
-| `dim_geography` | One row per geographic combination | City, state, country, region and market |
-| `dim_shipping` | One row per shipping combination | Shipping mode and delivery status |
-| `dim_date` | One row per date | Calendar attributes, year, quarter and month |
+### Fact Table
 
-### Facts
+- `gold.fact_order_items`
 
-| View | Grain | Description |
-|---|---|---|
-| `fact_order_items` | One row per order item | Sales, quantity, profit, discounts, shipping duration and delivery risk |
+### Dimension Tables
 
-### Data Model Diagram
+- `gold.dim_customer`
+- `gold.dim_date`
 
-The star schema is designed to support efficient business intelligence and reporting.
+The fact table represents individual order items, while dimension tables provide descriptive business attributes.
 
 ---
 
@@ -60,34 +97,35 @@ The star schema is designed to support efficient business intelligence and repor
 
 ### Bronze → Silver
 
-* Data cleansing and standardization.
-* Data type conversion.
-* Column renaming using snake_case.
-* Country name standardization.
-* Data quality validation.
+- Data type conversion
+- Country name standardization
+- Data cleaning and normalization
+- Column naming standardization
+- Data quality checks
 
 ### Silver → Gold
 
-* Surrogate key generation.
-* Fact and dimension table creation.
-* Star schema modeling.
-* Business metrics and calculated fields.
-* Preparation of analytics-ready views.
+- Dimensional modeling
+- Fact and dimension view creation
+- Business-oriented data transformation
+- Analytical measures preparation
+- Star schema implementation
 
 ---
 
 ## Data Quality
 
-Quality checks are stored in the `tests/` directory.
+Data quality checks are performed throughout the warehouse development process.
 
-The checks focus on:
+The validation process includes:
 
-* Duplicate records.
-* Null values.
-* Dimension key uniqueness.
-* Referential integrity.
-* Fact table consistency.
-* Data reconciliation between layers.
+- Row count reconciliation
+- Null value checks
+- Duplicate record checks
+- Primary key uniqueness
+- Referential integrity
+- Data type validation
+- Source-to-target consistency
 
 ---
 
@@ -96,10 +134,10 @@ The checks focus on:
 ```text
 supply-chain-datawarehouse/
 │
-├── datasets/        # Source CSV dataset
+├── datasets/        # Source CSV files
 ├── docs/            # Architecture and data model diagrams
 ├── scripts/         # Bronze, Silver and Gold SQL scripts
-├── tests/           # Data quality checks
+├── tests/           # Data quality validation scripts
 ├── LICENSE
 └── README.md
 ```
@@ -110,40 +148,44 @@ supply-chain-datawarehouse/
 
 ### Requirements
 
-* SQL Server
-* SQL Server Management Studio (SSMS)
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
 
-### Execution Steps
+### Execution Order
 
-1. Download or locate the source CSV file in `datasets/`.
-2. Create the `SupplyChainWarehouse` database.
-3. Create the `bronze`, `silver`, and `gold` schemas.
-4. Run the Bronze scripts and update the CSV file path.
-5. Run the Silver scripts for data cleansing and transformation.
-6. Run the Gold scripts to create the dimensional model.
-7. Execute the quality checks in `tests/`.
+1. Download the source dataset.
+2. Place the CSV files in the `datasets/` directory.
+3. Create the `SupplyChainWarehouse` database.
+4. Execute the Bronze layer scripts.
+5. Execute the Silver layer scripts.
+6. Execute the Gold layer scripts.
+7. Run the data quality checks.
+
+Update the CSV file paths before executing the data loading scripts.
 
 ---
 
 ## Tech Stack
 
-* SQL Server
-* T-SQL
-* SQL Server Management Studio (SSMS)
-* draw.io
-* Git & GitHub
+- SQL Server
+- T-SQL
+- SQL Server Management Studio (SSMS)
+- Data Warehouse
+- Medallion Architecture
+- Star Schema
+- draw.io
 
 ---
 
 ## License
 
-The SQL scripts developed for this project are licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
 
-The original DataCo SMART Supply Chain dataset is distributed under the [CC BY 4.0 License](https://creativecommons.org/licenses/by/4.0/).
+The source dataset is subject to its original licensing terms.
 
 ---
 
 ## Connect with Me
 
-* [LinkedIn](https://www.linkedin.com/in/doğukan-yucak-618313434/)
-* [GitHub](https://github.com/yucakd)
+- [LinkedIn](https://www.linkedin.com/in/doğukan-yucak-618313434/)
+- [GitHub](https://github.com/yucakd)
